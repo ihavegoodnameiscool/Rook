@@ -6,18 +6,11 @@ A **939,451-parameter** chess network that selects a legal move from the current
 
 [Train on your own games](docs/training.md) · [Results](docs/results.md) · [Architecture](src/sovereign.py) · [Rook Metal](https://github.com/ihavegoodnameiscool/Rook-Metal)
 
-## Rook 1.0 progress
+## Rook 1.0 results
 
-**27 December 2026 · Training in progress.** The first 30 million positions have passed through the flagship on an RTX 5060 Ti using Metal 13. All 180 million dataset positions have completed validation. Rook 1.0 has no final benchmark scores yet.
+**28 December 2026 · Training complete.** Rook 1.0 scored **53.31% against Pawn** and **53.89% against Hinge** over 8,192 held-out searchless games per opponent. Each draw counts for half a point. Rook solved **7,952 of 10,000 DeepMind puzzles**, 248 short of the 82% goal.
 
-| Milestone | Status |
-|---|---|
-| Data validation | 3,600 shards × 50,000 positions |
-| Training | One pass planned, 360,000 optimizer updates |
-| DeepMind | Goal of 8,200 full solves on 10,000 puzzles |
-| Playing strength | Reserved comparison against Hinge and Pawn, both colors |
-
-The previous model, **Rook 0.9 Hinge**, solved 78.57% of the puzzle set and scored 48.81% against Pawn over 6,782 development games. See [how the results were measured](docs/results.md).
+One pass over 180M positions took 13h 16m on an 8 GB RTX 5060 Ti with Metal 13. The trainer averaged 3,769 positions/s across 360,000 updates, including optimizer steps and periodic saves. [Match records, confidence intervals and puzzle breakdown](docs/results.md).
 
 ## Train a tiny example
 
